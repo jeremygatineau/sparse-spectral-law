@@ -1,0 +1,243 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Density, zero eigenvalues and critical profile of the limiting eigenvalue law of sparse random digraphs"
+  description: >-
+    We prove smoothness up to the unit circle for the limiting eigenvalue law of directed
+    Erdős–Rényi graphs with n vertices and fixed mean degree d > 1, everywhere except at the
+    origin, where it has a point mass. For undirected graphs, by contrast, the corresponding
+    law has point masses on a dense set of real numbers. The directed law, whose existence was
+    known, describes the eigenvalues of A/√d as n → ∞, where A is the adjacency matrix. Prior
+    work showed that nearly all eigenvalues outside the giant strong component are zero, which
+    suggests that the nonzero eigenvalues are as numerous as the vertices of the giant
+    component. We prove that a positive fraction of the eigenvalues of the giant component is
+    zero for every d > 1, and at least half in the limit d → 1, settling this conjectured
+    formula of Neri and Metz in the negative. The correct number is, to leading order, the
+    largest number of vertices that disjoint directed cycles can cover. The entry also
+    contains the size of the giant component, a known theorem of Karp, the limit of the
+    radial distribution near the unit circle as d → 1, and an equation in law for the mass
+    of disks around the origin.
+  authors:
+    - "Jeremy Gatineau"
+  responsible_maintainers:
+    - "Jeremy Gatineau"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.PR"]
+  msc2020: ["60B20", "05C80", "15B52", "60J80"]
+
+sources:
+  - title: "The limiting eigenvalue law of sparse random digraphs"
+    type: "original-proof"
+    relationship: "other"
+    location: "note/limiting-law.pdf"
+    note: >-
+      First presented in this repository. The note states the results and outlines the
+      proof. A literature search on 30 December 2026 found no earlier proof of a density
+      for this law, of its regularity, of the formula for the limiting fraction of nonzero
+      eigenvalues, of the fact that it is strictly smaller than the limiting fraction of
+      vertices in the giant strong component, or of a limit as the mean degree decreases to one.
+  - title: "The limiting spectral law for sparse iid matrices"
+    authors: ["Ashwin Sah", "Julian Sahasrabudhe", "Mehtaab Sawhney"]
+    id: "arXiv:2310.17635v2"
+    location: "Theorem 1.1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Existence of the limiting law, for every d > 0. This is the existence part of the known
+      theorem limit_law_exists. This proof is not used.
+  - title: "The spectral edge of sparse directed Erdős–Rényi graphs"
+    authors: ["Simon Coste", "Yizhe Zhu"]
+    id: "arXiv:2609.18369v1"
+    location: "Lemma 3, Proposition 5, Lemma 6, Lemma 9 and equation (1.6)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Description of the limiting law by a recursion on the Poisson tree (Proposition 5,
+      Lemma 6), its rotation invariance (Lemma 3), the bound e^(-d) for its point mass at the
+      origin (1.6), which zero_mass_lower improves, and its outer radius. The proofs use the limit theorem and the radial formula of their Lean library.
+  - title: "Spectral theory of sparse non-Hermitian random matrices"
+    authors: ["Fernando Lucas Metz", "Izaak Neri", "Tim Rogers"]
+    id: "arXiv:1811.10416v3"
+    location: "Equations (62) and (64)"
+    relationship: "background"
+    note: "The cavity equations for sparse directed graphs, in the physics literature."
+  - title: "Algorithm for counting large directed loops"
+    authors: ["Ginestra Bianconi", "Natali Gulbahce"]
+    id: "arXiv:0709.1446v1"
+    location: "Equation (11)"
+    relationship: "background"
+    note: >-
+      A heuristic count of families of disjoint directed cycles. It leads to the same
+      equation in law without regularization, with weight 1/(dq) for each edge. It has no
+      statement about eigenvalues.
+  - title: "Linear stability analysis of large dynamical systems on random directed graphs"
+    authors: ["Izaak Neri", "Fernando Lucas Metz"]
+    id: "arXiv:1908.07092v11"
+    location: "Equations (45) and (46)"
+    relationship: "background"
+    note: >-
+      Derives by the cavity method that for random digraphs with a prescribed degree
+      distribution the fraction of nonzero eigenvalues equals the fraction of vertices in the
+      giant strong component. The results of the paper are described there as
+      conjectures. In the present model the formula gives s², where s is the positive
+      solution of s = 1 - e^(-ds). The limiting fraction of nonzero eigenvalues
+      is strictly smaller, so the formula does not hold in this model for any d > 1. Other
+      degree distributions and weighted edges are not treated here.
+  - title: "Every totally real algebraic integer is a tree eigenvalue"
+    authors: ["Justin Salez"]
+    id: "arXiv:1302.4423v2"
+    location: "Theorem 1"
+    relationship: "background"
+    note: >-
+      The point masses of the limiting eigenvalue law of undirected graphs of fixed mean
+      degree are exactly at the totally real algebraic integers. Not used in a proof.
+  - title: "The transitive closure of a random digraph"
+    authors: ["Richard M. Karp"]
+    id: "doi:10.1002/rsa.3240010106"
+    relationship: "background"
+    note: >-
+      Original source of the known theorem giant_component, cited here from its statement in
+      Section 1.1 of Pittel and Poole.
+      The limiting fraction of vertices in the giant strong component is s², where s is the
+      positive solution of s = 1 - e^(-ds). This theorem is proved here by first moments. The
+      argument was not compared with the one of this paper. A search on 31 December 2026 found
+      no earlier Lean proof.
+  - title: "Birth of a strongly connected giant in an inhomogeneous random digraph"
+    authors: ["M. Bloznelis", "F. Götze", "J. Jaworski"]
+    id: "arXiv:0911.3013v1"
+    location: "Theorem 1"
+    relationship: "background"
+    note: >-
+      For one type of vertices this theorem contains both parts of the known theorem
+      giant_component, in the same model with loops. This proof is not used.
+  - title: "The phase transition in the evolution of random digraphs"
+    authors: ["Tomasz Łuczak"]
+    id: "doi:10.1002/jgt.3190140210"
+    relationship: "background"
+    note: >-
+      Independent proof that there is a unique giant strong component for a prescribed number
+      of edges. Not used.
+  - title: "Asymptotic distribution of the numbers of vertices and arcs of the giant strong component in sparse random digraphs"
+    authors: ["Boris Pittel", "Daniel Poole"]
+    id: "arXiv:1405.4022v2"
+    location: "Section 1.1, Theorem 1.1, Theorem 1.2 and Section 10"
+    relationship: "background"
+    note: >-
+      Fluctuations of the size of the giant strong component (Theorem 1.1), with a statement of
+      Karp's theorem (Section 1.1). Theorem 1.2, proved in Section 10, shows that all but a polylogarithmic number of the vertices outside
+      this component lie on no directed cycle. Not used in a proof.
+  - title: "Matchings on infinite graphs"
+    authors: ["Charles Bordenave", "Marc Lelarge", "Justin Salez"]
+    id: "arXiv:1102.0712v2"
+    location: "Theorem 1"
+    relationship: "background"
+    note: "The limiting matching number of sparse undirected graphs from the local limit."
+
+related_formalizations:
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000135"
+    relationship: "builds-on"
+    note: >-
+      Coste and Zhu, for the same matrices: existence, uniqueness, rotation invariance and
+      support of the limiting eigenvalue law, a lower bound for its point mass at the origin, and
+      convergence of the moduli of the leading eigenvalues. The present proofs import this
+      library at revision 7a83b7a of its repository, later than the registered one, through an
+      unchanged copy with the package at the root (jeremygatineau/spectral-edge-directed-er-lean,
+      revision 3f86c50), because the verifier does not support packages in a subfolder. The proofs use
+      its limit theorem and its radial formula. The first theorem here repeats its existence
+      and uniqueness statement, so that the law is defined for the other theorems.
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-12-25-000125"
+    relationship: "other"
+    note: "The size of the giant component of undirected random graphs. Not used."
+  - id: "https://github.com/TauCetiProject/TauCeti/pull/73355"
+    relationship: "other"
+    note: "The size of the giant component of undirected binomial random graphs. Not used."
+
+status:
+  scope: >-
+    Complete proofs of the ten selected theorems, for every fixed real d > 1. No result
+    from the literature is assumed. The facts about undirected graphs and about the
+    eigenvalues outside the giant strong component in the description are cited, not proved
+    here. The statements contain no rate of convergence, no
+    formula in closed form for the fraction of zero eigenvalues, and nothing about the
+    density near the origin. The library also contains auxiliary and further results, which are not part of
+    this selection.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.6", "GPT-6.3 Astra", "Claude Fable 5.2"]
+      framework: "Claude Code and Codex"
+      tool_setup: >-
+        AI agents with a local Lean toolchain. They developed the mathematical arguments,
+        wrote the Lean proofs and drafted the note, the README and this file.
+  notes: >-
+    The mathematics, the Lean proofs and the documentation were produced by AI systems
+    under the author's direction, in December 2026. The author checked the statements
+    and is responsible for the submission.
+
+fidelity:
+  divergences: >-
+    For 1 ≤ n < d the edge probability d/n is replaced by one. This does not affect a limit.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["AI agents"]
+  notes: >-
+    AI agents that had not written them compared the statement file, the note and the README
+    with one another and with the Lean proof, and checked the references. No human expert
+    has refereed the proofs. Their correctness rests on the Lean kernel.
+
+alignment:
+  namespace: "SparseLaw.LimitingLaw"
+  statements:
+    - source: "note/limiting-law.pdf, Theorem 1"
+      lean: "SparseLaw.LimitingLaw.limit_law_exists"
+      module: "SparseLawChallenge.LimitingLaw"
+      status: "proved"
+      note: "Known. Existence: arXiv:2310.17635v2, Theorem 1.1. Existence and uniqueness in Lean: SpectralEdge.Challenge.unique_limit, PALOMAR-2026-12-18-000135."
+    - source: "note/limiting-law.pdf, Theorem 2"
+      lean: "SparseLaw.LimitingLaw.density"
+      module: "SparseLawChallenge.LimitingLaw"
+      status: "proved"
+    - source: "note/limiting-law.pdf, Theorem 2"
+      lean: "SparseLaw.LimitingLaw.edge_expansion"
+      module: "SparseLawChallenge.LimitingLaw"
+      status: "proved"
+      note: "The three terms at the unit circle."
+    - source: "note/limiting-law.pdf, Theorem 4"
+      lean: "SparseLaw.LimitingLaw.radial_equation"
+      module: "SparseLawChallenge.LimitingLaw"
+      status: "proved"
+    - source: "note/limiting-law.pdf, Theorem 3 (i)"
+      lean: "SparseLaw.LimitingLaw.nonzero_mass"
+      module: "SparseLawChallenge.LimitingLaw"
+      status: "proved"
+    - source: "note/limiting-law.pdf, Theorem 3 (ii)"
+      lean: "SparseLaw.LimitingLaw.giant_component"
+      module: "SparseLawChallenge.LimitingLaw"
+      status: "proved"
+      note: "Known. Karp, doi:10.1002/rsa.3240010106. Both parts: arXiv:0911.3013v1, Theorem 1."
+    - source: "note/limiting-law.pdf, Theorem 3 (iii)"
+      lean: "SparseLaw.LimitingLaw.zero_mass_lower"
+      module: "SparseLawChallenge.LimitingLaw"
+      status: "proved"
+    - source: "note/limiting-law.pdf, Theorem 5 (i)"
+      lean: "SparseLaw.LimitingLaw.critical_law_exists"
+      module: "SparseLawChallenge.LimitingLaw"
+      status: "proved"
+    - source: "note/limiting-law.pdf, Theorem 5 (ii)"
+      lean: "SparseLaw.LimitingLaw.critical_profile"
+      module: "SparseLawChallenge.LimitingLaw"
+      status: "proved"
+    - source: "note/limiting-law.pdf, Theorem 5 (iii)"
+      lean: "SparseLaw.LimitingLaw.nonzero_mass_critical"
+      module: "SparseLawChallenge.LimitingLaw"
+      status: "proved"
+
+acknowledgements: "The proofs use Lean 4, Mathlib and the Lean library of Simon Coste and Yizhe Zhu."

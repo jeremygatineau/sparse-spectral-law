@@ -1,0 +1,7 @@
+.lake/
+.local/
+*.olean
+*.ilean
+*.aux
+*.log
+*.out

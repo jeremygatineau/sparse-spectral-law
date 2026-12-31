@@ -1,0 +1,205 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype,xcolor}
+\definecolor{accent}{HTML}{006965}
+\usepackage[colorlinks,linkcolor=accent,citecolor=accent,urlcolor=accent]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\lean}{\begingroup\small\catcode`\_=12 \leanaux}
+\newcommand{\leanaux}[1]{\nolinkurl{#1}\endgroup}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\title{The limiting eigenvalue law of sparse random digraphs}
+\author{Jeremy Gatineau}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent We prove smoothness up to the unit circle for the limiting eigenvalue law of directed Erd\H os--R\'enyi graphs with $n$ vertices and fixed mean degree $d>1$, everywhere except at the origin, where it has a point mass. For undirected graphs, by contrast, the corresponding law has point masses on a dense set of real numbers. The directed law, whose existence was known, describes the eigenvalues of $A/\sqrt d$ as $n\to\infty$, where $A$ is the adjacency matrix. Prior work showed that nearly all eigenvalues outside the giant strong component are zero, which suggests that the nonzero eigenvalues are as numerous as the vertices of the giant component. We prove that a positive fraction of the eigenvalues of the giant component is zero for every $d>1$, and at least half in the limit $d\to1$, settling this conjectured formula of Neri and Metz in the negative. The correct number is, to leading order, the largest number of vertices that disjoint directed cycles can cover. The proofs are verified in Lean. This note states the results and outlines the proof.
+\end{abstract}
+
+\section{Introduction}
+The limiting eigenvalue law of undirected Erd\H os--R\'enyi graphs with fixed mean degree has point masses on a dense set of real numbers, the totally real algebraic integers (\cite[Theorem~1]{salez}, \cite[Theorem~3.3(i)]{bsurvey}). Each of these numbers is an eigenvalue of a finite tree, and every finite tree occurs as a component of the graph a number of times of order $n$. A finite directed tree, by contrast, has only the eigenvalue zero. For directed graphs with $n$ vertices and fixed mean degree $d>1$, we prove smoothness up to the unit circle, everywhere except at the origin, where the law has a point mass.
+
+This law, denoted by $\mu_d$, describes the eigenvalues of $A/\sqrt d$ as $n\to\infty$, where $A$ is the adjacency matrix. Sah, Sahasrabudhe and Sawhney proved that it exists \cite[Theorem~1.1]{sss}, and Coste and Zhu described it by a recursion on a random tree \cite[Proposition~5, Lemma~6]{cz}. For dense matrices with independent and identically distributed entries of variance one the limit, after scaling, is the uniform law on the unit disk, the circular law \cite[Theorem~2.2]{bc}. For fixed mean degree it is a different law, which is not expected to have a simple algebraic form \cite{sss}. Its density is positive on the whole disk outside the origin. At the unit circle it equals $(1-1/d)/\pi$, compared with $1/\pi$ for the circular law.
+
+\paragraph{Zero eigenvalues.} The eigenvalues of $A$ are those of its strong components, and a strong component that consists of a single vertex without a loop has only the eigenvalue zero. Exactly one strong component contains a positive fraction of the vertices as $n\to\infty$, the giant strong component (\cite{karp,luczak}, \cite[Theorem~1]{bgj}). Prior work showed that, up to a number of smaller order than $n$, all vertices outside it are of this kind \cite[Theorem~1.2 and Section~10]{pp}. So nearly all eigenvalues outside the giant strong component are zero. This suggests that the number of nonzero eigenvalues is, to leading order, the number of vertices in the giant strong component. Neri and Metz \cite[Eqs.~(45), (46)]{nm} derived this formula by the cavity method, for random digraphs with a prescribed degree distribution. They were not aware of a proof, and they describe the results of their paper as conjectures.
+
+We settle the formula in the negative for directed Erd\H os--R\'enyi graphs: for every $d>1$ a positive fraction of the eigenvalues of the giant strong component is zero. One reason is local. If the only outgoing edge of each of two vertices leads to the same vertex, then two rows of $A$ are equal, and this lowers the rank.
+
+\paragraph{Cycles.} The correct number is given by disjoint directed cycles. The coefficient of $z^{n-k}$ in the characteristic polynomial of $A$ is a signed sum over the sets of disjoint cycles with $k$ vertices in total. It is zero if there is no such set, so the number of nonzero eigenvalues is at most the largest number of vertices that disjoint cycles can cover. We prove that the two numbers agree to leading order.
+
+\paragraph{Mean degree close to one.} For $d\le1$ almost all eigenvalues are zero, and the limiting law is the point mass at the origin \cite[Lemma~14.1]{sss}. As $d$ decreases to one, the giant strong component contains a fraction of about $4(d-1)^2$ of the vertices, and the fraction of nonzero eigenvalues is about $2(d-1)^2$. So at least half of the eigenvalues of the giant strong component are zero in this limit. After division by $\sqrt d$ nearly all of the nonzero eigenvalues lie at distance of order $d-1$ from the unit circle, and at this scale their radial distribution has a limit.
+
+\section{Results}
+The entries of $A$ are independent, loops included, and equal to one with probability $d/n$. Eigenvalues are counted with algebraic multiplicity.
+
+\begin{theorem}[Sah, Sahasrabudhe and Sawhney {\cite[Theorem~1.1]{sss}}, Coste and Zhu \cite{czreg}]\label{exist}
+For every $d>1$ there is exactly one probability measure $\mu_d$ on $\mathbb C$ such that $\frac1n\sum_j f(\lambda_j/\sqrt d)\to\int f\,d\mu_d$ in probability for every bounded continuous $f$, where $\lambda_1,\dots,\lambda_n$ are the eigenvalues of $A$.
+\end{theorem}
+
+This theorem is known. The first paper proves existence, for every $d>0$ and with the eigenvalues of $A$ in place of those of $A/\sqrt d$. Coste and Zhu gave a Lean proof of existence and uniqueness for $d>1$ (\lean{SpectralEdge.Challenge.unique_limit} in \cite{czreg}).
+
+The law is invariant under rotations \cite[Lemma~3]{cz}, so it is described by its radial distribution function $F_d(q)=\mu_d(|z|^2\le q)$.
+
+\begin{theorem}[Density]\label{density}
+Let $d>1$. There is a positive function $f$ on $(0,1]$, smooth with one-sided derivatives at $1$, such that
+\[
+ \mu_d(dz)=\mu_d(\{0\})\,\delta_0(dz)+\mathbf 1_{0<|z|<1}\,\frac{f(|z|^2)}\pi\,dz,\qquad f(1)=1-\frac1d .
+\]
+As $h\downarrow0$,
+\[
+ 1-F_d(1-h)=\frac{d-1}d\,h+\frac{d+2}{d(d+1)}\,h^2-\frac{5d^4+18d^3+28d^2+26d+13}{d(d-1)(d+1)^2(d^2+d+1)}\,h^3+O(h^4).
+\]
+\end{theorem}
+
+\begin{theorem}[Zero eigenvalues, cycles and the giant strong component]\label{mass}
+Let $d>1$, and let $s$ be the positive solution of $s=1-e^{-ds}$.
+
+\emph{(i)} Let $L_n$ be the largest number of vertices of the graph covered by disjoint directed cycles, loops included. The fraction of nonzero eigenvalues and $L_n/n$ both converge in probability to $1-\mu_d(\{0\})$.
+
+\emph{(ii)} \textup{(Karp \cite{karp}; Bloznelis, G\"otze and Jaworski \cite[Theorem~1]{bgj}.)} The largest strong component contains $s^2n+o(n)$ vertices in probability. For every $\varepsilon>0$, with probability tending to one no two different strong components have more than $\varepsilon n$ vertices each.
+
+\emph{(iii)} The limiting fraction of zero eigenvalues satisfies
+\[
+ \mu_d(\{0\})\ \ge\ 1-s^2+\frac{d^2}2\,e^{-3d}s^3 .
+\]
+\end{theorem}
+
+Part (ii) is known. It is due to Karp \cite{karp}, whose result is stated in \cite[Section~1.1]{pp}. Both of its statements are Theorem~1 of Bloznelis, G\"otze and Jaworski \cite{bgj} for one type of vertices, in the present model with loops. \L uczak \cite{luczak} proved independently that there is a unique giant strong component in the random digraph with $n$ vertices and a prescribed number $m=cn$ of edges, $c>1$. Pittel and Poole proved a central limit theorem for the size of this component \cite[Theorem~1.1]{pp}.
+
+The three parts together settle the formula of Neri and Metz in the negative for the present model. The giant strong component has $s^2n+o(n)$ vertices, and as many eigenvalues. These are eigenvalues of $A$, so at most $\bigl(s^2-\frac{d^2}2e^{-3d}s^3\bigr)n+o(n)$ of them are nonzero. Hence, for every $d>1$, at least a fraction $\frac{d^2}2e^{-3d}s-o(1)$ of the eigenvalues of the giant strong component is zero. Part (i) gives the same for the cycles: whichever disjoint cycles are chosen, a positive fraction of the vertices of the giant strong component lies on none of them.
+
+\paragraph{The radial law.} The function $F_d$ is given by an equation in law on the Poisson tree, the local limit of the graph. For a law $\nu$ on $[0,\infty)$ let $S_d(\nu)$ be the law of $(X_1+\dots+X_N)/d$, where $N$ is Poisson of mean $d$ and the $X_i$ are independent with law $\nu$.
+
+\begin{theorem}[Equation for the radial law]\label{radial}
+Let $d>1$ and $0<q<1$. Exactly one law $\nu\ne\delta_0$ on $[0,\infty)$ is the law of $V/(q+UV)$ for independent $U,V$ with law $S_d(\nu)$. For this law $F_d(q)=\E\,\dfrac q{q+UV}$.
+\end{theorem}
+
+\begin{theorem}[Mean degree one]\label{critical}
+\emph{(i)} For every $x>0$ exactly one law on $(0,\infty)$ satisfies, in law,
+\[
+ X=e^{(x-1)S/3}\,Y,\qquad Y=\begin{cases}X_1+X_2&\text{with probability }1/3,\\ (X_1^{-1}+X_2)^{-1}&\text{with probability }2/3,\end{cases}
+\]
+where $S$ is exponential of mean one and $X_1,X_2$ are independent copies of $X$, all independent.
+
+\emph{(ii)} For $x>0$ let $G(x)=4\,\E\,\dfrac{X_1X_2}{1+X_1X_2}$ for these $X_1,X_2$, and $G(0)=0$. As $d\downarrow1$,
+\[
+ \frac{1-F_d(1-(d-1)x)}{(d-1)^2}\longrightarrow G(x)
+\]
+with all derivatives in $x$, uniformly on compact subsets of $[0,\infty)$. The function $G$ is smooth on $[0,\infty)$ and strictly increasing, with limit two at infinity, and $G(x)=x+\frac32x^2-\frac{15}2x^3+O(x^4)$ as $x\downarrow0$.
+
+\emph{(iii)} $1-\mu_d(\{0\})\sim2(d-1)^2$ as $d\downarrow1$.
+\end{theorem}
+
+By Theorem~\ref{critical}(ii) and (iii), given that $z\ne0$, the variable $(1-|z|^2)/(d-1)$ under $\mu_d$ converges in law, with limiting distribution function $G/2$. So nearly all nonzero eigenvalues of $A/\sqrt d$ lie within distance of order $d-1$ of the circle. Since $s\sim2(d-1)$, their limiting fraction is asymptotically half of the fraction $s^2$ of vertices in the giant strong component. Hence at least half of the eigenvalues of this component are zero in the limit $n\to\infty$ and then $d\downarrow1$. By the result of Pittel and Poole cited in the introduction, which is not part of the formal proof, only $o(n)$ nonzero eigenvalues lie outside this component, and the fraction is exactly one half.
+
+\section{Relation to earlier work}
+\emph{The law.} Sah, Sahasrabudhe and Sawhney \cite[Theorem~1.1]{sss} constructed $\mu_d$. Coste and Zhu \cite[Proposition~5, Lemma~6]{cz} described it through a recursion on the Poisson tree. Their Lean proof, registered as \cite{czreg}, contains existence and uniqueness of the law, its rotation invariance \cite[Lemma~3]{cz}, the bound $\mu_d(\{0\})\ge e^{-d}$ \cite[(1.6)]{cz}, which Theorem~\ref{mass}(iii) improves, and the fact that the support is the full disk (\lean{SpectralEdge.Challenge.theorem_one}). The proofs below import that library and use its limit theorem and its radial formula. The recursion goes back to the cavity equations of Rogers and P\'erez Castillo \cite[Eqs.~(13), (15)]{rpc} and of Metz, Neri and Rogers \cite[Eqs.~(62), (64)]{mnr}, which contain a regularization $\eta>0$ that tends to zero. Without it the same equation appears in the heuristic count of families of disjoint directed cycles by Bianconi and Gulbahce \cite[Eq.~(11)]{bg}, with a weight $1/(dq)$ for each edge. Eigenvalues are not considered there. Theorem~\ref{radial} proves that the nonzero solution without regularization is unique and gives $F_d(q)$, for every $0<q<1$.
+
+\emph{Point masses and densities.} For undirected sparse graphs Salez \cite[Theorem~1]{salez} proved that the point masses of the limiting law are exactly at the totally real algebraic integers. Whether this law has a singular continuous part is described as open in the survey of Bordenave \cite[Section~3.4]{bsurvey}. For random regular digraphs He and Huang \cite[Theorem~1.2]{hh} proved convergence to an explicit law with a density.
+
+\emph{Zero eigenvalues.} The number $L_n$ bounds the number of nonzero eigenvalues of any matrix supported on the graph. For undirected graphs Bordenave, Lelarge and Salez found the limiting rank \cite[Theorem~13]{blsrank} and the limiting matching number \cite[Theorem~1]{bls} from the tree. Convergence of $L_n/n$ alone may well follow by such methods. Krivelevich, Lubetzky and Sudakov \cite[Theorem~1]{kls} showed that the longest directed cycle contains all but $(2+o(1))e^{-d}n$ vertices as $d\to\infty$, and Anastos and Frieze \cite[Theorem~1.3]{af} that its length divided by $n$ converges for large $d$. 
+
+The formula of Neri and Metz \cite[Eqs.~(45), (46)]{nm} equates the fraction of nonzero eigenvalues with the fraction of vertices in the giant strong component. For independent Poisson in- and out-degrees of mean $d$, which are the limiting degrees of the present model, it gives $s^2$. By Theorem~\ref{mass} this is too large for every $d>1$, and by Theorem~\ref{critical}(iii) the ratio to the correct value tends to two as $d\downarrow1$. Their formula also covers other degree distributions and weighted edges, which are not treated here.
+
+A literature search on 30 December 2026 found no earlier proof of a density for $\mu_d$, of its regularity, of the equality in Theorem~\ref{mass}(i), of a limiting fraction of nonzero eigenvalues strictly smaller than that of the vertices in the giant strong component, or of a limit of $\mu_d$ as $d\downarrow1$. A search on 31 December 2026 found no earlier Lean proof of Karp's theorem. The corresponding theorem for undirected graphs, due to Erd\H os and R\'enyi, has Lean proofs \cite{er,tau}.
+
+\section{Outline of the proof}
+Names in typewriter font are those of the Lean library, without the common prefix \lean{SparseLaw}. Names that begin with \lean{SpectralEdge} belong to the library of Coste and Zhu.
+
+\paragraph{The starting point.} The function $F_d$ is the limit of a mean over the Poisson tree. The library of Coste and Zhu contains this formula (\lean{SpectralEdge.Manuscript.radial_limit}), together with existence and uniqueness of $\mu_d$ (\lean{SpectralEdge.Verified.unique_limit}). It uses the resolvent of the tree with a regularization $\eta>0$. A branch is the part of the tree that is reached through one edge. To each branch belongs an entry $X$ of this resolvent, which is called the message of the branch. It is a function of the messages of the further branches at the first vertex of the branch:
+\[
+ X=\frac V{q+UV},\qquad U,V\text{ independent copies of }\eta+\frac1d\sum_{i\le N}X_i .
+\]
+Here $V$ and $U$ are the sums over the two directions of edges, and the $X_i$ are independent copies of $X$. As $\eta\downarrow0$ the mean $\E\,q/(q+UV)$ tends to $F_d(q)$ at the continuity points of $F_d$. It remains to pass to $\eta=0$ and to differentiate in $q$.
+
+\paragraph{The infinite branches.} At $\eta=0$ the equation reduces to an equation on the infinite branches. The message is zero if the tree in one direction is finite, so its law is considered under the condition that this part is infinite. If a vertex has one infinite branch in the direction of $V$ and none in the other direction, then its message is that of this branch divided by $dq$. Such vertices form chains of geometric length, and a chain can be treated in one step (\lean{Slope.Survival.Split.recursion}, \lean{Slope.Survival.geometric_iff}). At the end of a chain at least two infinite branches meet. This is the origin of the equation in Theorem~\ref{critical}(i): as $d\downarrow1$ the length of the chain times $3(d-1)$ becomes the exponential variable $S$, and the two ways for two branches to meet give the two cases.
+
+\paragraph{An inequality for probability vectors.} One inequality gives both the passage to $\eta=0$ and the uniqueness of the nonzero solution. At each vertex the numbers $q/(q+UV)$, $X_iV/(d(q+UV))$ for the branches $i$ in $U$, and $\eta V/(q+UV)$ if $\eta>0$, sum to one. For two such probability vectors $p$ and $p'$,
+\[
+ \sum_i(p_i-p_i')\bigl(s(p_i)-s(p_i')\bigr)\ge0,\qquad s(p)=\log\bigl(p(1-p)\bigr).
+\]
+The reason is that on probability vectors $s$ is, up to a constant, the gradient of a convex function. A quantitative form for vectors of three numbers is \lean{Slope.triple_strong}.
+
+\paragraph{The limit without regularization.} The messages do not tend to zero as $\eta\downarrow0$. By the inequality, applied to two values of $q$ on the same tree, the mean $\E\,q/(q+UV)$ increases with $q$. Near the circle moment bounds show that it is smaller than one, uniformly in $\eta$. By monotonicity the same bound holds at all smaller $q$, so the limits of the messages are not zero (\lean{Slope.sizable_interior}). The inequality also gives a positive lower bound for the increments of $F_d$. After rescaling it is uniform down to $d=1$ (\lean{Slightly.closed_secants}).
+
+\paragraph{Uniqueness.} At $\eta=0$ the message equation has only one nonzero solution. For two solutions at the same $q$, the inequality shows that one step of the recursion never increases a certain bounded functional of their couplings, that is, of the joint laws of the two solutions. If the two laws differ, each step decreases it by at least a fixed amount, which is the same for all couplings. This is impossible for a coupling at which the functional is close to its infimum. So the two laws agree (\lean{Slope.Joint.unique}). The solution gives $F_d(q)$ at every $0<q<1$ (\lean{Slope.Survival.matches_radial}), which is Theorem~\ref{radial}.
+
+\paragraph{Derivatives inside the disk.} The function $F_d$ has derivatives of every order on $0<q<1$, because the linearized message equation is invertible. The derivative in $q$ of the law of $\log X$, for an infinite branch, solves a linear equation $(1-K)u=g$ in a space of signed laws. The message increases with each branch added to $V$ and decreases with each branch added to $U$. So $K$ has a positive and a negative part. The transposed operator acts on functions of $\log X$. With both parts counted positively it has an explicit positive harmonic function (\lean{Slope.LogInsert.Base.normalized}).
+
+The operator $1-K$ is invertible because the homogeneous transposed equation has no nonzero bounded solution. The ratio of such a solution to the harmonic function has its largest absolute value at some message. If a branch with this message is added to $U$, then for a suitable choice of the other branches the ratio at the new message has the same absolute value and the opposite sign. Repeated steps converge to a fixed point, so the ratio is zero. The inverse is bounded locally uniformly in $(d,q)$ and on spaces of functions of every order (\lean{Slope.Survival.supercritical_inverse}). An induction over divided differences then bounds the divided differences of the mean $\E\,q/(q+UV)$ to every order (\lean{Slope.LogInsert.Nodes.observable}).
+
+The bounds remain uniform as $d\downarrow1$, while $(1-q)/(d-1)$ stays in a compact subset of $(0,\infty)$. The same argument applies to the critical equation, the one in Theorem~\ref{critical}(i), and a perturbation of it gives the uniform bounds (\lean{Slope.Survival.SegmentInput.adjoint_inverse}).
+
+\paragraph{Derivatives at the circle.} The derivatives are bounded up to the circle, although all messages tend to zero there. For infinite branches, with each chain treated in one step, the messages are divided by their mean. Near the circle the equation for these normalized messages is a contraction in moment norms, uniformly as $d\downarrow1$. So their divided differences in the variable $(1-q)/(d-1)$ are bounded to every order up to the circle, uniformly as $d\downarrow1$. The same holds for the function
+\[
+ T(d,x)=\frac{1-F_d(1-(d-1)x)}{(d-1)^2}
+\]
+(\lean{Slightly.ConditionalJet.edge_bounds}).
+
+\paragraph{Smoothness, and convergence of all derivatives.} The bounds give Taylor polynomials for $T$ that include the case $d=1$. Let $T(1,x)=G(x)$. With the convergence $T(d,x)\to G(x)$, shown below, there are Taylor polynomials of every order with locally uniform errors on the set $d\ge1$, $x\ge0$, $(d-1)x<1$ (\lean{Slope.LogInsert.Nodes.full_series}). A comparison of the polynomials at neighbouring points shows that each coefficient is continuous in $(d,x)$ and is the derivative of the preceding one, up to a factor (\lean{RadialTaylor.Expansions.derivative}, \lean{RadialTaylor.Expansions.joint}). So $f=F_d'$ is smooth up to the circle, and all derivatives converge as $d\downarrow1$ (\lean{Slightly.critical_uniform}). By rotation invariance the density in the plane is $F_d'(|z|^2)/\pi$.
+
+The coefficients at the circle come from a recursion in $d$ for the moments of the message divided by its mean (\lean{Stationary.tailSeries_edgeCoefficient}). Multiplied by the right power of $d-1$, the first three tend to $1$, $\frac32$ and $-\frac{15}2$.
+
+\paragraph{The critical equation.} The equation for the profile $G$ is the limit of the message equation as $d\downarrow1$. Let $d=1+\varepsilon$ and $q=1-\varepsilon x$. A message $X$ is of order one with probability about $2\varepsilon$. So the measure $\mathrm{Law}(X)$ on $(0,\infty]$ is multiplied by $\varepsilon^{-1}$, with $\eta$ much smaller than $\varepsilon^2$. The Laplace transforms of $X$ and $1/X$ satisfy a closed equation. It shows that each limit point as $\varepsilon\downarrow0$ is the measure $2\nu$, where $\nu$ is a law that solves the equation in Theorem~\ref{critical}(i), once a loss of mass at infinity is excluded (\lean{Slightly.Limit.fixed}). This proves existence and, with uniqueness, $T(d,x)\to G(x)$ (\lean{Slightly.profile}).
+
+The critical equation has only one solution. Two solutions are coupled along the tree. At a vertex with three edges a sum of three products is nonnegative, and its mean is zero because the terms change sign when the two ends of an edge are exchanged. So the sum vanishes, and therefore the solutions agree (\lean{Slightly.Fixed.unique}). A comparison with a flow with values in $\{0,1\}$ gives $G(x)\to2$ (\lean{Slightly.G_infinity}).
+
+\paragraph{At most $L_n$ nonzero eigenvalues.} The number of nonzero eigenvalues is at most $L_n$, and the fraction of nonzero eigenvalues tends to $1-\mu_d(\{0\})$. In the Leibniz formula for $\det(z-A)$ a permutation contributes only if it moves its points along edges. Hence at most $L_n$ eigenvalues are nonzero (\lean{Agenda.nonzero_le}).
+
+Few nonzero eigenvalues are close to zero. The product of the nonzero eigenvalues of an integer matrix has absolute value at least one, and $\sum_j\log^+|\lambda_j|$ is at most the number of edges, which is of order $n$. Hence the fraction of zero eigenvalues tends to $\mu_d(\{0\})$ (\lean{Agenda.zero_fraction}), and $L_n/n\ge1-\mu_d(\{0\})-o(1)$.
+
+\paragraph{The converse bound for $L_n$.} The bound $L_n/n\le1-\mu_d(\{0\})+o(1)$ comes from a weighted sum over matchings of the rows and columns of $A/d$. An unmatched pair has weight $\eta^2$, and a pair $(i,i)$ has weight $q$ in addition to the matrix entry. The derivative of the logarithm of this sum in $\log q$ is a mean number of pairs $(i,i)$, those matched through the weight $q$ and not through a loop, when matchings are drawn with probability proportional to their weight. Divided by $n$, it tends to the mean of $q/(q+UV)$ on the tree.
+
+A set of disjoint cycles corresponds to one large term of the sum (\lean{Dimer.packing_le}), and the sum has a simple upper bound for every $q$. Two values of $q$ are compared by Jensen's inequality (\lean{Dimer.jensen}). The limits $n\to\infty$, then $\eta\downarrow0$ and $q\downarrow0$, give the bound for the mean of $L_n/n$. With the lower bound above, convergence in probability follows (\lean{Dimer.packing_limit}).
+
+\paragraph{Nonzero eigenvalues near mean degree one.} The same comparison shows that nearly all nonzero eigenvalues of $A/\sqrt d$ lie near the circle when $d$ is close to one. It gives
+\[
+ (1-F_d(0))\log\frac1{dq}\le(1-F_d(q))\log\frac1q\qquad(0<q<1/d)
+\]
+(\lean{Dimer.atom_le}). For $q=1-(d-1)x$ with $x>1$ the two logarithms are asymptotic to $(d-1)(x-1)$ and $(d-1)x$. So $1-\mu_d(\{0\})$ lies between $(d-1)^2G(x)$ and $\frac x{x-1}(d-1)^2G(x)$ to leading order, and $x\to\infty$ gives Theorem~\ref{critical}(iii) (\lean{Slightly.nonzero_mass}).
+
+\paragraph{The lower bound for the fraction of zero eigenvalues.} Two kinds of vertices reduce $L_n$, and both can be counted in the local limit of the graph, the Poisson tree. A vertex on a directed cycle is the start and the end of walks of every length. So a vertex without such walks of length $k$ in one of the two directions is not covered. A vertex $y$ is called a fork if a walk of length $k$ starts at $y$ and there are two vertices, each the end of a walk of length $k$, whose only outgoing edge leads to $y$. Disjoint cycles cover at most one of these two, since only one of them can be followed by $y$. The other one has long walks in both directions, so it was not counted before, and different forks give different vertices. Hence $n-L_n$ is at least the number of vertices without long walks in one direction plus the number of forks (\lean{Agenda.lost_le}).
+
+In the limit $n\to\infty$ and then $k\to\infty$ the expected fraction of the first kind tends to $1-s^2$, since the two directions at the root are independent and each is infinite with probability $s$. The root is a fork if its outgoing side is infinite and it has exactly two predecessors, each with no other successor and with an infinite incoming side. This has probability
+\[
+ s\cdot\frac{d^2}2e^{-d}\cdot\bigl(e^{-d}s\bigr)^2=\frac{d^2}2\,e^{-3d}s^3
+\]
+(\lean{Agenda.twin_prob}). Hence the mean of $L_n/n$ is asymptotically at most $s^2-\frac{d^2}2e^{-3d}s^3$ (\lean{Agenda.mean_lower}). At least $n-L_n$ eigenvalues are zero, and the fraction of zero eigenvalues tends to $\mu_d(\{0\})$. This gives Theorem~\ref{mass}(iii) (\lean{Agenda.zero_atom_gain}).
+
+\paragraph{The size of the giant strong component.} A vertex $v$ on a directed cycle determines two sets, the vertices that $v$ reaches and those that reach $v$. The strong component of $v$ is their intersection. First moments give the size of each set. Every vertex of the first set has an incoming edge from a vertex of the set, and no vertex outside has one. The incoming edges of different vertices are independent, so the expected number of sets with this property and with $k$ vertices is a binomial probability. For $k\ge\delta n$, where $\delta>0$ is a small constant, it is exponentially small in $n$ unless $k/n$ is close to a zero of $1-e^{-dy}-y$ on $(0,1]$, and the only zero is $s$ (\lean{Agenda.fed_size}). For $k<\delta n$ it decays geometrically in $k$, so the number of vertices $v$ on cycles for which the first set has fewer than $\delta n$ vertices has a bounded mean and is $o(n)$ (\lean{Agenda.few_small}). Reversal of all edges gives the same for the second set. By the theorem of Coste and Zhu a positive fraction of the eigenvalues is not zero, so a positive fraction of the vertices lies on cycles (\lean{Agenda.many_cyclic}). Hence for some of them both sets have about $sn$ vertices.
+
+The two sets are nearly independent. The edges that end in the second set determine this set and the part of the first set inside it. Given these edges, the rest of the first set is described by a binomial probability in the same way (\lean{Agenda.split_le}). It has about $(1-s)sn$ vertices, so about $s^2n$ vertices of the first set remain for the intersection. Every strong component with a positive fraction of the vertices arises in this way (\lean{Agenda.giant_size}). If there were two, then the two first sets would agree up to $o(n)$ vertices, because their union has the same property and hence the same size. The same holds for the two second sets, so the two components would intersect (\lean{Agenda.giant_only}). This proves Theorem~\ref{mass}(ii).
+
+\paragraph{Pairs in the giant strong component.} With probability tending to one, the giant strong component contains a number of order $n$ of disjoint pairs of vertices whose only outgoing edge leads to the same vertex. Each fork gives such a pair. All vertices of this component have walks of every length in both directions. By Theorem~\ref{mass}(ii) its fraction $s^2$ is also the limit of the fraction of vertices with walks of length $k$ in both directions, as $n\to\infty$ and then $k\to\infty$. So nearly all of these vertices lie in the component, and with them both vertices of nearly every pair. For fixed $k$ the number of forks divided by $n$ is close to its mean, because the neighbourhoods of two random vertices are asymptotically independent. This paragraph is not part of the formal proof, and no theorem depends on it.
+
+\section{The formal proof}
+The statement file \lean{SparseLawChallenge/LimitingLaw.lean} contains all definitions and the theorems above, with Mathlib as its only import. The only assumptions are $d>1$ and the ranges of the parameters. For $1\le n<d$ the edge probability is replaced by one. The proofs use the library of Coste and Zhu at a fixed revision and the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The mathematics, the proofs and the documentation were produced by AI systems under the author's direction, and no human expert has refereed them. The README describes how to check them.
+
+\begin{thebibliography}{99}\small\raggedright\setlength{\itemsep}{-1.5pt}
+\bibitem{af} M. Anastos and A. Frieze. \emph{A scaling limit for the length of the longest cycle in a sparse random digraph}. \arxiv{2001.06481v1}.
+\bibitem{bc} C. Bordenave and D. Chafa\"\i. \emph{Around the circular law}. Probab. Surv. \textbf{9} (2012), 1--89. \arxiv{1109.3343v4}.
+\bibitem{bg} G. Bianconi and N. Gulbahce. \emph{Algorithm for counting large directed loops}. \arxiv{0709.1446v1}.
+\bibitem{bgj} M. Bloznelis, F. G\"otze and J. Jaworski. \emph{Birth of a strongly connected giant in an inhomogeneous random digraph}. \arxiv{0911.3013v1}.
+\bibitem{bls} C. Bordenave, M. Lelarge and J. Salez. \emph{Matchings on infinite graphs}. Probab. Theory Related Fields \textbf{157} (2013), 183--208. \arxiv{1102.0712v2}.
+\bibitem{blsrank} C. Bordenave, M. Lelarge and J. Salez. \emph{The rank of diluted random graphs}. \arxiv{0907.4244v4}.
+\bibitem{bsurvey} C. Bordenave. \emph{Sparse graphs and their Benjamini--Schramm limits: a spectral tour}. \arxiv{2510.10299v1}.
+\bibitem{cz} S. Coste and Y. Zhu. \emph{The spectral edge of sparse directed Erd\H os--R\'enyi graphs}. \arxiv{2609.18369v1}, and \href{https://github.com/yizhezhu093/spectral-edge-directed-er-lean}{revised manuscript with Lean proof}, revision \texttt{7a83b7a}.
+\bibitem{czreg} S. Coste and Y. Zhu. \href{https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000135}{Palomar registry, entry PALOMAR-2026-12-18-000135}, 18 December 2026.
+\bibitem{er} T.-A. Vu-Le. \emph{Erd\H os and R\'enyi 1960: the evolution of random graphs}. \href{https://palomar-registry.org/entry?id=PALOMAR-2026-12-25-000125}{Palomar registry, entry PALOMAR-2026-12-25-000125}, 25 December 2026.
+\bibitem{hh} Y. He and J. Huang. \emph{The oriented Kesten--McKay law for random regular digraphs}. \arxiv{2609.05297v2}.
+\bibitem{karp} R. M. Karp. \emph{The transitive closure of a random digraph}. Random Struct. Algorithms \textbf{1} (1990), 73--93. \doi{10.1002/rsa.3240010106}.
+\bibitem{kls} M. Krivelevich, E. Lubetzky and B. Sudakov. \emph{Longest cycles in sparse random digraphs}. \arxiv{1102.3147v1}.
+\bibitem{luczak} T. \L uczak. \emph{The phase transition in the evolution of random digraphs}. J. Graph Theory \textbf{14} (1990), 217--223. \doi{10.1002/jgt.3190140210}.
+\bibitem{mnr} F. L. Metz, I. Neri and T. Rogers. \emph{Spectral theory of sparse non-Hermitian random matrices}. \arxiv{1811.10416v3}.
+\bibitem{nm} I. Neri and F. L. Metz. \emph{Linear stability analysis of large dynamical systems on random directed graphs}. Phys. Rev. Research \textbf{2} (2020), 033313. \arxiv{1908.07092v11}.
+\bibitem{pp} B. Pittel and D. Poole. \emph{Asymptotic distribution of the numbers of vertices and arcs of the giant strong component in sparse random digraphs}. Random Struct. Algorithms \textbf{49} (2016), 3--64. \arxiv{1405.4022v2}.
+\bibitem{rpc} T. Rogers and I. P\'erez Castillo. \emph{Cavity approach to the spectral density of non-Hermitian sparse matrices}. \arxiv{0810.0991v2}.
+\bibitem{salez} J. Salez. \emph{Every totally real algebraic integer is a tree eigenvalue}. J. Combin. Theory Ser. B \textbf{111} (2015), 249--256. \arxiv{1302.4423v2}.
+\bibitem{sss} A. Sah, J. Sahasrabudhe and M. Sawhney. \emph{The limiting spectral law for sparse iid matrices}. \arxiv{2310.17635v2}.
+\bibitem{tau} TauCeti. \emph{The giant component of a supercritical binomial random graph}. \href{https://github.com/TauCetiProject/TauCeti/pull/73355}{Pull request 73355}, December 2026.
+\end{thebibliography}
+\end{document}

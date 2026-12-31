@@ -1,0 +1,19 @@
+{
+  "challenge_module": "SparseLawChallenge.LimitingLaw",
+  "solution_module": "SparseLawSolution.LimitingLaw",
+  "theorem_names": [
+    "SparseLaw.LimitingLaw.limit_law_exists",
+    "SparseLaw.LimitingLaw.density",
+    "SparseLaw.LimitingLaw.edge_expansion",
+    "SparseLaw.LimitingLaw.radial_equation",
+    "SparseLaw.LimitingLaw.nonzero_mass",
+    "SparseLaw.LimitingLaw.giant_component",
+    "SparseLaw.LimitingLaw.zero_mass_lower",
+    "SparseLaw.LimitingLaw.critical_law_exists",
+    "SparseLaw.LimitingLaw.critical_profile",
+    "SparseLaw.LimitingLaw.nonzero_mass_critical"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}
