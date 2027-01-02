@@ -30,20 +30,24 @@ classification:
 
 sources:
   - title: "The limiting eigenvalue law of sparse random digraphs"
-    type: "original-proof"
+    type: "other"
     relationship: "other"
     location: "note/limiting-law.pdf"
     note: >-
-      First presented in this repository. The note states the results and outlines the
-      proof. A literature search on 30 December 2026 found no earlier proof of a density
-      for this law, of its regularity, of the formula for the limiting fraction of nonzero
-      eigenvalues, of the fact that it is strictly smaller than the limiting fraction of
-      vertices in the giant strong component, or of a limit as the mean degree decreases to one.
+      The results on the density, the radial equation, the mass at the origin and the limit
+      as the mean degree decreases to one are first presented here. Two of the selected
+      theorems are known: limit_law_exists, the existence and uniqueness of the law, and
+      giant_component, the size of the giant strong component. Their sources are listed
+      below. The note states the results and outlines the proof. A literature search on 30
+      December 2026 found no earlier proof of a density for this law, of its regularity, of
+      the formula for the limiting fraction of nonzero eigenvalues, of the fact that it is
+      strictly smaller than the limiting fraction of vertices in the giant strong component,
+      or of a limit as the mean degree decreases to one.
   - title: "The limiting spectral law for sparse iid matrices"
     authors: ["Ashwin Sah", "Julian Sahasrabudhe", "Mehtaab Sawhney"]
     id: "arXiv:2310.17635v2"
     location: "Theorem 1.1"
-    relationship: "background"
+    relationship: "independently-proves"
     author_endorsement: "not-contacted"
     note: >-
       Existence of the limiting law, for every d > 0. This is the existence part of the known
@@ -52,12 +56,34 @@ sources:
     authors: ["Simon Coste", "Yizhe Zhu"]
     id: "arXiv:2609.18369v1"
     location: "Lemma 3, Proposition 5, Lemma 6, Lemma 9 and equation (1.6)"
-    relationship: "background"
+    relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
-      Description of the limiting law by a recursion on the Poisson tree (Proposition 5,
-      Lemma 6), its rotation invariance (Lemma 3), the bound e^(-d) for its point mass at the
-      origin (1.6), which zero_mass_lower improves, and its outer radius. The proofs use the limit theorem and the radial formula of their Lean library.
+      The known theorem limit_law_exists is proved in their Lean library and taken from
+      there. The source describes the limiting law by a recursion on the Poisson tree
+      (Proposition 5, Lemma 6) and proves its rotation invariance (Lemma 3), the bound
+      e^(-d) for its point mass at the origin (1.6), which zero_mass_lower improves, and its
+      outer radius. The other theorems on the law extend these results, and their proofs use
+      the limit theorem and the radial formula of the library.
+  - title: "The transitive closure of a random digraph"
+    authors: ["Richard M. Karp"]
+    id: "doi:10.1002/rsa.3240010106"
+    relationship: "independently-proves"
+    note: >-
+      Original source of the known theorem giant_component, cited here from its statement in
+      Section 1.1 of Pittel and Poole.
+      The limiting fraction of vertices in the giant strong component is s², where s is the
+      positive solution of s = 1 - e^(-ds). This theorem is proved here by first moments. The
+      argument was not compared with the one of this paper. A search on 31 December 2026 found
+      no earlier Lean proof.
+  - title: "Birth of a strongly connected giant in an inhomogeneous random digraph"
+    authors: ["M. Bloznelis", "F. Götze", "J. Jaworski"]
+    id: "arXiv:0911.3013v1"
+    location: "Theorem 1"
+    relationship: "independently-proves"
+    note: >-
+      For one type of vertices this theorem contains both parts of the known theorem
+      giant_component, in the same model with loops. This proof is not used.
   - title: "Spectral theory of sparse non-Hermitian random matrices"
     authors: ["Fernando Lucas Metz", "Izaak Neri", "Tim Rogers"]
     id: "arXiv:1811.10416v3"
@@ -94,25 +120,6 @@ sources:
     note: >-
       The point masses of the limiting eigenvalue law of undirected graphs of fixed mean
       degree are exactly at the totally real algebraic integers. Not used in a proof.
-  - title: "The transitive closure of a random digraph"
-    authors: ["Richard M. Karp"]
-    id: "doi:10.1002/rsa.3240010106"
-    relationship: "background"
-    note: >-
-      Original source of the known theorem giant_component, cited here from its statement in
-      Section 1.1 of Pittel and Poole.
-      The limiting fraction of vertices in the giant strong component is s², where s is the
-      positive solution of s = 1 - e^(-ds). This theorem is proved here by first moments. The
-      argument was not compared with the one of this paper. A search on 31 December 2026 found
-      no earlier Lean proof.
-  - title: "Birth of a strongly connected giant in an inhomogeneous random digraph"
-    authors: ["M. Bloznelis", "F. Götze", "J. Jaworski"]
-    id: "arXiv:0911.3013v1"
-    location: "Theorem 1"
-    relationship: "background"
-    note: >-
-      For one type of vertices this theorem contains both parts of the known theorem
-      giant_component, in the same model with loops. This proof is not used.
   - title: "The phase transition in the evolution of random digraphs"
     authors: ["Tomasz Łuczak"]
     id: "doi:10.1002/jgt.3190140210"

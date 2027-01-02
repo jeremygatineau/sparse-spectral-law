@@ -10,7 +10,7 @@ Prior work showed that nearly all eigenvalues outside the giant strong component
 
 **Model.** Each of the n² possible edges, loops included, is present independently with probability d/n.
 
-**Density.** Outside the origin the law has a positive density, which equals (1 − 1/d)/π at the unit circle.
+**Density.** On 0 < |z| < 1 the law has a positive density, whose limit at the unit circle, from inside the disk, is (1 − 1/d)/π. There is no mass on the circle or outside it.
 
 **Giant strong component.** The limiting fraction of zero eigenvalues is at least 1 − s² + (d²/2) e^(−3d) s³, where s is the positive solution of s = 1 − e^(−ds). The number s² is the limiting fraction of vertices in the giant strong component, by a theorem of Karp that is also proved here. So the limiting fraction of nonzero eigenvalues is strictly smaller than this fraction of vertices. One reason is that two vertices whose only outgoing edge leads to the same vertex cannot both lie on disjoint cycles.
 
